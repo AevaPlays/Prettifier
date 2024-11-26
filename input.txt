@@ -1,0 +1,35 @@
+#HIR flight to #ZBAL on D(2023-11-26T14:00+10:00), arrives at T12(2023-11-26T18:45Z)  
+# Test valid airport lookup and date/time formatting.
+
+#INVALIDCODE flight to #ZBAL  
+# Test invalid airport code handling.
+
+Departure: D(2023-15-99T14:00+x0:00)  
+# Test invalid departure date format.
+
+Arrival: T12(2023-x1-26T25:61Z)  
+# Test invalid arrival time format.
+
+*#AGGH  
+# Test airport lookup using ICAO code.
+
+#ZBAL  
+# Test airport lookup using IATA code.
+
+Some   text      with  extra     spaces  
+# Test excessive white space handling.
+
+Text\vwith\fvertical\rwhitespace  
+# Test conversion of vertical whitespace to new-line characters.
+
+D(2023-11-26T14:00+10:00)  
+# Test valid date formatting (ISO to customer-friendly).
+
+T12(2023-11-26T18:45Z)  
+# Test valid time formatting (ISO to 12-hour with time zone).
+
+*#UnknownAirport  
+# Test airport lookup not found case.
+
+#HIR\nAnother    test\nline   
+# Test line breaks with excessive spaces.
