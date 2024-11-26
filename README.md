@@ -35,5 +35,5 @@ The tool accepts three arguments:
 
 ## Usage
 
-*Step 1*: Compile using "javac Prettifier_file.java"
-*Step 2*: java Prettifier_file.java ./input.txt ./output.txt ./airport-lookup.csv
+**Step 1**: Compile using "javac Prettifier_file.java"
+**Step 2**: java Prettifier_file.java ./input.txt ./output.txt ./airport-lookup.csv
