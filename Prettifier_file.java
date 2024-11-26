@@ -1,6 +1,5 @@
 package itinerary;
 
-
 import java.io.*;
 import java.text.*;
 import java.util.*;
@@ -25,10 +24,10 @@ public class Prettifier_file {
         String lookupFile = args[2];
 
         Map<String, String> airportLookup = loadAirportLookup(lookupFile);
-        if (airportLookup == null) return;
+        if (airportLookup == null) return;  // If lookup failed, exit early.
 
         List<String> inputLines = readFile(inputFile);
-        if (inputLines == null) return;
+        if (inputLines == null) return;  // If input file read failed, exit early.
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile))) {
             for (String line : inputLines) {
@@ -49,13 +48,23 @@ public class Prettifier_file {
             String headerLine = reader.readLine();
             if (headerLine == null) {
                 System.out.println("Airport lookup malformed");
-                return null;
+                return null;  // Exit early if the file is empty or cannot be read
             }
 
             String[] headers = headerLine.split(",");
             Map<String, Integer> headerIndex = new HashMap<>();
+            
+            // Map header names to their column indexes
             for (int i = 0; i < headers.length; i++) {
                 headerIndex.put(headers[i].trim(), i);
+            }
+
+            // Check if any necessary column is missing
+            if (!headerIndex.containsKey("name") || !headerIndex.containsKey("icao_code") ||
+                !headerIndex.containsKey("iata_code") || !headerIndex.containsKey("iso_country") ||
+                !headerIndex.containsKey("municipality") || !headerIndex.containsKey("coordinates")) {
+                System.out.println("Airport lookup malformed");
+                return null;  // Exit early if any of the required columns are missing
             }
 
             String line;
@@ -63,16 +72,22 @@ public class Prettifier_file {
                 String[] columns = line.split(",");
                 if (columns.length < headers.length) {
                     System.out.println("Airport lookup malformed");
-                    return null;
+                    return null;  // Exit early if the row is malformed
                 }
 
+                // Validate that each row has all the required data
                 String name = columns[headerIndex.get("name")].trim();
                 String icaoCode = columns[headerIndex.get("icao_code")].trim();
                 String iataCode = columns[headerIndex.get("iata_code")].trim();
+                String isoCountry = columns[headerIndex.get("iso_country")].trim();
+                String municipality = columns[headerIndex.get("municipality")].trim();
+                String coordinates = columns[headerIndex.get("coordinates")].trim();
 
-                if (name.isEmpty() || icaoCode.isEmpty() || iataCode.isEmpty()) {
+                // If any required fields are empty, treat the lookup as malformed
+                if (name.isEmpty() || icaoCode.isEmpty() || iataCode.isEmpty() || isoCountry.isEmpty() ||
+                    municipality.isEmpty() || coordinates.isEmpty()) {
                     System.out.println("Airport lookup malformed");
-                    return null;
+                    return null;  // Exit early if any of the required fields are empty
                 }
 
                 lookup.put(icaoCode, name);
@@ -80,7 +95,7 @@ public class Prettifier_file {
             }
         } catch (IOException e) {
             System.out.println("Airport lookup not found");
-            return null;
+            return null;  // Exit early if the file is not found or there is an I/O error
         }
         return lookup;
     }
@@ -94,7 +109,7 @@ public class Prettifier_file {
             }
         } catch (IOException e) {
             System.out.println("Input not found");
-            return null;
+            return null;  // Exit early if the input file cannot be read
         }
         return lines;
     }
