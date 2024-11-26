@@ -1,39 +1,35 @@
-# Itinerary Prettifier
+#HIR flight to #ZBAL on D(2023-11-26T14:00+10:00), arrives at T12(2023-11-26T18:45Z)  
+# Test valid airport lookup and date/time formatting.
 
-This command-line tool is designed to prettify flight itineraries by converting raw data into a more human-readable format. The tool processes text-based itinerary files, replacing airport codes with airport names, formatting dates and times, and cleaning up the text to make it more user-friendly.
+#INVALIDCODE flight to #ZBAL  
+# Test invalid airport code handling.
 
-## Problem Overview
+Departure: D(2023-15-99T14:00+x0:00)  
+# Test invalid departure date format.
 
-The tool is built for "Anywhere Holidays," a new online travel agency that requires a short-term solution for converting administrator-friendly flight itineraries into customer-friendly formats. The tool will help back-office administrators save time by converting raw flight itineraries into a more readable format before sharing them with customers.
+Arrival: T12(2023-x1-26T25:61Z)  
+# Test invalid arrival time format.
 
-## Features
+*#AGGH  
+# Test airport lookup using ICAO code.
 
-1. **Airport Code Lookup:**
-   - Converts IATA (`#LAX`) and ICAO (`##EGLL`) airport codes into airport names.
-   - Supports lookup using a CSV file with columns: `name`, `iso_country`, `municipality`, `icao_code`, `iata_code`, and `coordinates`.
+#ZBAL  
+# Test airport lookup using IATA code.
 
-2. **Date and Time Formatting:**
-   - Converts ISO 8601 date/time to a customer-friendly format:
-     - `D(2007-04-05T12:30−02:00)` → `05 Apr 2007`
-     - `T12(2007-04-05T12:30−02:00)` → `12:30PM (-02:00)`
-     - `T24(2007-04-05T12:30−02:00)` → `12:30 (-02:00)`
-   - Handles time zone offsets, including converting "Z" to "(+00:00)".
+Some   text      with  extra     spaces  
+# Test excessive white space handling.
 
-3. **Whitespace Cleanup:**
-   - Replaces vertical whitespace characters (`\v`, `\f`, `\r`) with newline characters (`\n`).
-   - Ensures there are no consecutive blank lines in the output.
+Text\vwith\fvertical\rwhitespace  
+# Test conversion of vertical whitespace to new-line characters.
 
-4. **Error Handling:**
-   - Validates input arguments and ensures proper handling of file errors (e.g., missing files or malformed data).
+D(2023-11-26T14:00+10:00)  
+# Test valid date formatting (ISO to customer-friendly).
 
-### Command Line Arguments
+T12(2023-11-26T18:45Z)  
+# Test valid time formatting (ISO to 12-hour with time zone).
 
-The tool accepts three arguments:
-1. **Input File**: A text file containing raw itinerary data.
-2. **Output File**: The file where the prettified output will be saved.
-3. **Airport Lookup File**: A CSV file containing airport information, used for converting airport codes to names.
+*#UnknownAirport  
+# Test airport lookup not found case.
 
-## Usage
-
-*Step 1*: Compile using "javac Prettifier_file.java"
-*Step 2*: java Prettifier_file.java ./input.txt ./output.txt ./airport-lookup.csv
+#HIR\nAnother    test\nline   
+# Test line breaks with excessive spaces.
